@@ -1,0 +1,14 @@
+*_output/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.bak
+*.swp
+.DS_Store
+.idea/
+.vscode/
+*sqlite*
+tests/
