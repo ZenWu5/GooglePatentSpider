@@ -5,6 +5,171 @@ Google Patents 两阶段工具：
 - `search`：按搜索词下载 Google Patents 官方 CSV
 - `scrape`：消费官方 CSV，统一切换到英文专利页并抓取正文到 SQLite
 
+## Environment Setup
+
+项目要求：
+
+- Python `3.12` 或更高版本
+
+### Option 1: Use `uv` (Recommended)
+
+如果尚未安装 `uv`，可以参考官方项目：
+
+- `uv` GitHub: `https://github.com/astral-sh/uv`
+- `uv` documentation: `https://docs.astral.sh/uv/`
+
+常见安装方式如下。
+
+#### macOS / Linux
+
+使用官方安装脚本：
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+如果你使用 Homebrew，也可以执行：
+
+```bash
+brew install uv
+```
+
+#### Windows PowerShell
+
+使用官方安装脚本：
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+如果你使用 `winget`，也可以执行：
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+#### Cross-platform via `pip`
+
+如果本机已经有可用的 Python，也可以直接安装：
+
+```bash
+pip install uv
+```
+
+安装完成后，可以在项目根目录执行：
+
+```bash
+uv sync
+```
+
+运行命令：
+
+```bash
+uv run python main.py --help
+```
+
+### Option 2: Use Python `venv`
+
+#### macOS / Linux
+
+创建虚拟环境：
+
+```bash
+python3.12 -m venv .venv
+```
+
+激活环境：
+
+```bash
+source .venv/bin/activate
+```
+
+安装项目依赖：
+
+```bash
+python -m pip install --upgrade pip
+pip install -e .
+```
+
+运行命令：
+
+```bash
+python main.py --help
+```
+
+#### Windows PowerShell
+
+创建虚拟环境：
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+激活环境：
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+安装项目依赖：
+
+```powershell
+python -m pip install --upgrade pip
+pip install -e .
+```
+
+运行命令：
+
+```powershell
+python main.py --help
+```
+
+#### Windows CMD
+
+创建虚拟环境：
+
+```cmd
+py -3.12 -m venv .venv
+```
+
+激活环境：
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+安装项目依赖：
+
+```cmd
+python -m pip install --upgrade pip
+pip install -e .
+```
+
+运行命令：
+
+```cmd
+python main.py --help
+```
+
+## Deployment Notes
+
+如果要长期运行或部署到服务器，推荐：
+
+- 使用独立虚拟环境或 `uv` 管理依赖
+- 将抓取输出目录和 SQLite 数据库放到可持久化路径
+- 为高并发抓取配置代理池、User-Agent 池和合理的 `--min-delay`
+- 通过 `tmux`、`screen`、`systemd` 或任务计划程序执行长期任务
+
+在 Linux 服务器上，一个最简单的后台运行示例：
+
+```bash
+nohup python main.py scrape \
+  --input gp-search.csv \
+  --output patents.sqlite \
+  --workers 10 \
+  --min-delay 0.3 > scrape.log 2>&1 &
+```
+
 ## Usage
 
 下载 CSV：
